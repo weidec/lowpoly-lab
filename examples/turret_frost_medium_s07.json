@@ -1,0 +1,198 @@
+{
+  "schema": "lowpolylab.asset/1",
+  "generator": {
+    "name": "LowPoly Lab",
+    "version": "1.0.0",
+    "mode": "local-procedural"
+  },
+  "id": "turret_frost_medium_s07",
+  "name": "哨戒炮塔",
+  "name_en": "Sentry Turret",
+  "category": "机械 / Machine",
+  "description": "四足底座、旋转装甲炮头、双联炮管、独眼传感器与外露天线，完整的哨戒机器人。",
+  "recipe": "turret",
+  "recipe_name": "哨戒炮塔",
+  "prompt": "一座自动哨戒炮塔，蓝色装甲和双联炮管，独眼传感器发着光",
+  "seed": 7,
+  "palette": {
+    "id": "frost",
+    "name": "霜境冰川",
+    "name_en": "Frost",
+    "description": "冰蓝、雪白与极光青的冷冽配色。",
+    "colors": {
+      "primary": "#62c5f0",
+      "secondary": "#a3eaf2",
+      "accent": "#e9d7a5",
+      "dark": "#1c2e49",
+      "light": "#f1faff",
+      "glow": "#7af6e3",
+      "wood": "#526879",
+      "stone": "#617e9b",
+      "metal": "#c4d7e9",
+      "moss": "#78b8a3"
+    }
+  },
+  "options": {
+    "detail": "medium",
+    "lod": 1,
+    "detail_label": "标准",
+    "size": 1.0
+  },
+  "parameters": {
+    "seed": 7,
+    "palette": "frost",
+    "detail": "medium",
+    "size": 1.0
+  },
+  "stats": {
+    "triangles": 1964,
+    "vertices": 5890,
+    "positions": 1126,
+    "materials": 6,
+    "drawCalls": 6,
+    "surfaceArea": 30.5239
+  },
+  "bounds": {
+    "min": [
+      -1.0295,
+      0.0,
+      -1.0295
+    ],
+    "max": [
+      1.0295,
+      2.5449,
+      1.7298
+    ],
+    "dimensions": [
+      2.0589,
+      2.5449,
+      2.7593
+    ],
+    "center": [
+      0.0,
+      1.2725,
+      0.3502
+    ]
+  },
+  "collider": {
+    "type": "box",
+    "center": [
+      0.0,
+      1.2725,
+      0.3502
+    ],
+    "size": [
+      2.0589,
+      2.5449,
+      2.7593
+    ]
+  },
+  "materials": [
+    {
+      "role": "primary",
+      "name": "primary",
+      "color": "#62c5f0",
+      "roughness": 0.52,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "secondary",
+      "name": "secondary",
+      "color": "#a3eaf2",
+      "roughness": 0.58,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "accent",
+      "name": "accent",
+      "color": "#e9d7a5",
+      "roughness": 0.34,
+      "metallic": 0.58,
+      "emissive": 0.0
+    },
+    {
+      "role": "dark",
+      "name": "dark",
+      "color": "#1c2e49",
+      "roughness": 0.7,
+      "metallic": 0.12,
+      "emissive": 0.0
+    },
+    {
+      "role": "glow",
+      "name": "glow",
+      "color": "#7af6e3",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissive": 0.55
+    },
+    {
+      "role": "metal",
+      "name": "metal",
+      "color": "#c4d7e9",
+      "roughness": 0.38,
+      "metallic": 0.66,
+      "emissive": 0.0
+    }
+  ],
+  "tags": [
+    "turret",
+    "robot",
+    "mech",
+    "sci-fi",
+    "machine",
+    "frost",
+    "detail:medium",
+    "lowpoly",
+    "procedural"
+  ],
+  "files": {
+    "glb": "turret_frost_medium_s07.glb",
+    "obj": "turret_frost_medium_s07.obj",
+    "mtl": "turret_frost_medium_s07.mtl",
+    "manifest": "turret_frost_medium_s07.json"
+  },
+  "exports": {
+    "glb": {
+      "format": "glTF 2.0 binary",
+      "contains": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0",
+        "indices",
+        "PBR materials"
+      ]
+    },
+    "obj": {
+      "format": "Wavefront OBJ",
+      "with": "MTL material library"
+    },
+    "manifest": {
+      "format": "JSON",
+      "schema": "lowpolylab.asset/1"
+    }
+  },
+  "intent": {
+    "recipe_detected": true,
+    "palette_detected": true,
+    "palette_from_default": false,
+    "matched_recipe_keywords": [
+      "哨戒炮塔",
+      "哨戒炮",
+      "炮塔",
+      "炮管",
+      "炮"
+    ],
+    "matched_palette_keywords": [
+      "蓝色",
+      "蓝"
+    ],
+    "notes": []
+  },
+  "limitations": [
+    "Stylized procedural low-poly geometry; no textures, rigging, UVs or animation.",
+    "Collider data is a suggestion; create the final physics shape in your engine."
+  ]
+}

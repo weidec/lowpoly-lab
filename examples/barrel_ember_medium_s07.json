@@ -1,0 +1,180 @@
+{
+  "schema": "lowpolylab.asset/1",
+  "generator": {
+    "name": "LowPoly Lab",
+    "version": "1.0.0",
+    "mode": "local-procedural"
+  },
+  "id": "barrel_ember_medium_s07",
+  "name": "橡木酒桶",
+  "name_en": "Oak Barrel",
+  "category": "道具 / Prop",
+  "description": "鼓腹木板桶身、四道闭合铁箍、铆钉、顶部拼板与黄铜龙头，酒馆与地牢通用。",
+  "recipe": "barrel",
+  "recipe_name": "橡木酒桶",
+  "prompt": "一只橡木酒桶，四道铁箍和铆钉，正面装着黄铜龙头",
+  "seed": 7,
+  "palette": {
+    "id": "ember",
+    "name": "余烬熔炉",
+    "name_en": "Ember",
+    "description": "炽橙、炭黑与烟熏黄铜的锻造感。",
+    "colors": {
+      "primary": "#ef6b35",
+      "secondary": "#ffc857",
+      "accent": "#f4bc4d",
+      "dark": "#2d2228",
+      "light": "#ffe2b0",
+      "glow": "#ff9d3c",
+      "wood": "#6f402d",
+      "stone": "#55464b",
+      "metal": "#938e9e",
+      "moss": "#748444"
+    }
+  },
+  "options": {
+    "detail": "medium",
+    "lod": 1,
+    "detail_label": "标准",
+    "size": 1.0
+  },
+  "parameters": {
+    "seed": 7,
+    "palette": "ember",
+    "detail": "medium",
+    "size": 1.0
+  },
+  "stats": {
+    "triangles": 1028,
+    "vertices": 3080,
+    "positions": 544,
+    "materials": 4,
+    "drawCalls": 4,
+    "surfaceArea": 29.3234
+  },
+  "bounds": {
+    "min": [
+      -0.974,
+      0.0,
+      -0.9861
+    ],
+    "max": [
+      0.974,
+      2.2156,
+      1.1459
+    ],
+    "dimensions": [
+      1.948,
+      2.2156,
+      2.132
+    ],
+    "center": [
+      0.0,
+      1.1078,
+      0.0799
+    ]
+  },
+  "collider": {
+    "type": "box",
+    "center": [
+      0.0,
+      1.1078,
+      0.0799
+    ],
+    "size": [
+      1.948,
+      2.2156,
+      2.132
+    ]
+  },
+  "materials": [
+    {
+      "role": "accent",
+      "name": "accent",
+      "color": "#f4bc4d",
+      "roughness": 0.34,
+      "metallic": 0.58,
+      "emissive": 0.0
+    },
+    {
+      "role": "dark",
+      "name": "dark",
+      "color": "#2d2228",
+      "roughness": 0.7,
+      "metallic": 0.12,
+      "emissive": 0.0
+    },
+    {
+      "role": "wood",
+      "name": "wood",
+      "color": "#6f402d",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissive": 0.0
+    },
+    {
+      "role": "metal",
+      "name": "metal",
+      "color": "#938e9e",
+      "roughness": 0.38,
+      "metallic": 0.66,
+      "emissive": 0.0
+    }
+  ],
+  "tags": [
+    "barrel",
+    "prop",
+    "wood",
+    "tavern",
+    "container",
+    "ember",
+    "detail:medium",
+    "lowpoly",
+    "procedural"
+  ],
+  "files": {
+    "glb": "barrel_ember_medium_s07.glb",
+    "obj": "barrel_ember_medium_s07.obj",
+    "mtl": "barrel_ember_medium_s07.mtl",
+    "manifest": "barrel_ember_medium_s07.json"
+  },
+  "exports": {
+    "glb": {
+      "format": "glTF 2.0 binary",
+      "contains": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0",
+        "indices",
+        "PBR materials"
+      ]
+    },
+    "obj": {
+      "format": "Wavefront OBJ",
+      "with": "MTL material library"
+    },
+    "manifest": {
+      "format": "JSON",
+      "schema": "lowpolylab.asset/1"
+    }
+  },
+  "intent": {
+    "recipe_detected": true,
+    "palette_detected": false,
+    "palette_from_default": true,
+    "matched_recipe_keywords": [
+      "橡木酒桶",
+      "木酒桶",
+      "酒桶",
+      "桶"
+    ],
+    "matched_palette_keywords": [],
+    "notes": [
+      "未识别到配色线索，使用「橡木酒桶」的默认配色「余烬熔炉」。"
+    ]
+  },
+  "limitations": [
+    "Stylized procedural low-poly geometry; no textures, rigging, UVs or animation.",
+    "Collider data is a suggestion; create the final physics shape in your engine."
+  ]
+}

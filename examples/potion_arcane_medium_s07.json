@@ -1,0 +1,207 @@
+{
+  "schema": "lowpolylab.asset/1",
+  "generator": {
+    "name": "LowPoly Lab",
+    "version": "1.0.0",
+    "mode": "local-procedural"
+  },
+  "id": "potion_arcane_medium_s07",
+  "name": "荧光魔药",
+  "name_en": "Glow Elixir",
+  "category": "消耗品 / Consumable",
+  "description": "圆肚玻璃瓶、分层发光药液、气泡、软木塞、麻绳与悬挂符文标签，带木质杯垫。",
+  "recipe": "potion",
+  "recipe_name": "荧光魔药",
+  "prompt": "一瓶荧光魔法药水，圆肚玻璃瓶装着发光液体，软木塞和符文标签",
+  "seed": 7,
+  "palette": {
+    "id": "arcane",
+    "name": "秘紫奥术",
+    "name_en": "Arcane",
+    "description": "紫水晶、青色辉光与旧金硫磺。",
+    "colors": {
+      "primary": "#8b6cf6",
+      "secondary": "#49cfc9",
+      "accent": "#ffd166",
+      "dark": "#241c3f",
+      "light": "#ddd0ff",
+      "glow": "#62f5ff",
+      "wood": "#60425e",
+      "stone": "#4d4772",
+      "metal": "#b9b4e6",
+      "moss": "#3d9291"
+    }
+  },
+  "options": {
+    "detail": "medium",
+    "lod": 1,
+    "detail_label": "标准",
+    "size": 1.0
+  },
+  "parameters": {
+    "seed": 7,
+    "palette": "arcane",
+    "detail": "medium",
+    "size": 1.0
+  },
+  "stats": {
+    "triangles": 1160,
+    "vertices": 3471,
+    "positions": 625,
+    "materials": 7,
+    "drawCalls": 7,
+    "surfaceArea": 13.0637
+  },
+  "bounds": {
+    "min": [
+      -1.1924,
+      0.0,
+      -1.3842
+    ],
+    "max": [
+      1.1818,
+      2.305,
+      1.1637
+    ],
+    "dimensions": [
+      2.3742,
+      2.305,
+      2.5479
+    ],
+    "center": [
+      -0.0053,
+      1.1525,
+      -0.1103
+    ]
+  },
+  "collider": {
+    "type": "box",
+    "center": [
+      -0.0053,
+      1.1525,
+      -0.1103
+    ],
+    "size": [
+      2.3742,
+      2.305,
+      2.5479
+    ]
+  },
+  "materials": [
+    {
+      "role": "primary",
+      "name": "primary",
+      "color": "#8b6cf6",
+      "roughness": 0.52,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "secondary",
+      "name": "secondary",
+      "color": "#49cfc9",
+      "roughness": 0.58,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "accent",
+      "name": "accent",
+      "color": "#ffd166",
+      "roughness": 0.34,
+      "metallic": 0.58,
+      "emissive": 0.0
+    },
+    {
+      "role": "dark",
+      "name": "dark",
+      "color": "#241c3f",
+      "roughness": 0.7,
+      "metallic": 0.12,
+      "emissive": 0.0
+    },
+    {
+      "role": "light",
+      "name": "light",
+      "color": "#ddd0ff",
+      "roughness": 0.44,
+      "metallic": 0.06,
+      "emissive": 0.0
+    },
+    {
+      "role": "glow",
+      "name": "glow",
+      "color": "#62f5ff",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissive": 0.55
+    },
+    {
+      "role": "wood",
+      "name": "wood",
+      "color": "#60425e",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissive": 0.0
+    }
+  ],
+  "tags": [
+    "potion",
+    "item",
+    "bottle",
+    "magic",
+    "consumable",
+    "arcane",
+    "detail:medium",
+    "lowpoly",
+    "procedural"
+  ],
+  "files": {
+    "glb": "potion_arcane_medium_s07.glb",
+    "obj": "potion_arcane_medium_s07.obj",
+    "mtl": "potion_arcane_medium_s07.mtl",
+    "manifest": "potion_arcane_medium_s07.json"
+  },
+  "exports": {
+    "glb": {
+      "format": "glTF 2.0 binary",
+      "contains": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0",
+        "indices",
+        "PBR materials"
+      ]
+    },
+    "obj": {
+      "format": "Wavefront OBJ",
+      "with": "MTL material library"
+    },
+    "manifest": {
+      "format": "JSON",
+      "schema": "lowpolylab.asset/1"
+    }
+  },
+  "intent": {
+    "recipe_detected": true,
+    "palette_detected": true,
+    "palette_from_default": false,
+    "matched_recipe_keywords": [
+      "魔法药水",
+      "药水",
+      "玻璃瓶",
+      "瓶"
+    ],
+    "matched_palette_keywords": [
+      "魔法",
+      "符文",
+      "荧光",
+      "发光"
+    ],
+    "notes": []
+  },
+  "limitations": [
+    "Stylized procedural low-poly geometry; no textures, rigging, UVs or animation.",
+    "Collider data is a suggestion; create the final physics shape in your engine."
+  ]
+}

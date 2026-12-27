@@ -1,0 +1,38 @@
+# LowPoly Lab materials for palette ember
+
+newmtl accent
+Ka 0.08 0.08 0.08
+Kd 0.956863 0.737255 0.301961
+Ks 0.4100 0.4100 0.4100
+Ns 118.80
+Pm 0.580
+d 1.0
+illum 2
+
+newmtl dark
+Ka 0.08 0.08 0.08
+Kd 0.176471 0.133333 0.156863
+Ks 0.1800 0.1800 0.1800
+Ns 54.00
+Pm 0.120
+d 1.0
+illum 2
+
+newmtl wood
+Ka 0.08 0.08 0.08
+Kd 0.435294 0.250980 0.176471
+Ks 0.1200 0.1200 0.1200
+Ns 32.40
+Pm 0.000
+d 1.0
+illum 2
+
+newmtl metal
+Ka 0.08 0.08 0.08
+Kd 0.576471 0.556863 0.619608
+Ks 0.4500 0.4500 0.4500
+Ns 111.60
+Pm 0.660
+d 1.0
+illum 2
+

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments & build output
+.venv/
+venv/
+env/
+node_modules/
+out/
+dist/
+build/
+
+# Local scratch / browser test profiles
+.scratch/
+.tmp/
+.test-tmp-*/
+.chrome-profile/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

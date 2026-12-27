@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0f11">
+  <meta name="description" content="LowPoly Lab 是一个本地运行的游戏低模 3D 资产生成器：输入一句中文或英文描述，直接生成可下载的 GLB、OBJ 与 manifest.json。">
+  <title>LowPoly Lab — 游戏低模资产生成器</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#studio">跳到生成器</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-glow backdrop-glow-a"></div>
+    <div class="backdrop-glow backdrop-glow-b"></div>
+    <div class="backdrop-grid"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="LowPoly Lab 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 3.5 34.5 12v16L20 36.5 5.5 28V12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M20 3.5V20m0 0 14.5-8M20 20 5.5 12M20 20v16.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".6"/>
+          <path d="m20 20 14.5-8v9L20 29Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>LOWPOLY<span>LAB</span></strong>
+        <small>游戏低模资产生成器</small>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#studio" class="topnav-link is-active">生成器</a>
+      <a href="#recipes" class="topnav-link">配方库 <span>10</span></a>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="engine-pill"><i aria-hidden="true"></i> LOCAL ENGINE</span>
+      <span class="topbar-meta">零依赖 · 离线可用</span>
+      <button class="ghost-btn" id="open-help" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/><path d="M7.9 7.8c.1-1.2 1-2 2.2-2 1.3 0 2.2.8 2.2 1.9 0 1.6-2 1.7-2 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.2" cy="13.7" r=".9" fill="currentColor"/></svg>
+        <span>使用说明</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span>PROCEDURAL ASSET FORGE</span><i></i><span>001 / 2026</span></p>
+        <h1 id="page-title">把一句话，<span>锻造成</span><br>真实的低模资产。</h1>
+        <p class="lede">不是提示词生成器 —— 直接输出可导入引擎的 <strong>GLB / OBJ</strong>。全本地运行，无需 API Key，也无需联网。</p>
+      </div>
+      <div class="intro-facts" aria-label="工具特性">
+        <div class="fact">
+          <span class="fact-num">10</span>
+          <span class="fact-copy"><strong>程序化配方</strong><small>RECIPES</small></span>
+        </div>
+        <div class="fact">
+          <span class="fact-num">03</span>
+          <span class="fact-copy"><strong>可下载格式</strong><small>GLB · OBJ · JSON</small></span>
+        </div>
+        <div class="fact">
+          <span class="fact-num">00</span>
+          <span class="fact-copy"><strong>第三方依赖</strong><small>STDLIB ONLY</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio" id="studio" aria-label="资产生成工作台">
+      <aside class="composer panel" aria-labelledby="composer-title">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker"><span>01</span> / PROMPT</p>
+            <h2 id="composer-title">描述你要的资产</h2>
+          </div>
+          <span class="mini-status" id="parse-badge" title="使用本地关键词解析器，不调用任何模型">LOCAL PARSER</span>
+        </div>
+
+        <form id="gen-form" novalidate>
+          <label class="sr-only" for="prompt">资产描述</label>
+          <div class="prompt-shell">
+            <textarea id="prompt" name="prompt" rows="3" maxlength="600" spellcheck="false" autocomplete="off" placeholder="描述一个游戏道具或场景物件，例如：冰晶矿簇、余烬短剑、哨戒炮塔…"></textarea>
+            <div class="prompt-foot">
+              <span class="prompt-tip"><i aria-hidden="true"></i> 中文 / English 均可</span>
+              <span class="prompt-count" id="char-count">0 / 600</span>
+            </div>
+          </div>
+
+          <div class="quick-row">
+            <span class="field-label">一键示例</span>
+            <div class="quick-list" id="quick-prompts" aria-label="一键示例提示词"></div>
+          </div>
+
+          <div class="field-head">
+            <span class="field-label">配方预设 <small id="recipe-count-label">10 RECIPES</small></span>
+            <button type="button" class="auto-toggle is-on" id="auto-recipe" title="当前由提示词自动识别配方">自动识别</button>
+          </div>
+          <div class="recipe-chips" id="recipe-chips" role="group" aria-label="配方预设"></div>
+
+          <div class="control-row">
+            <div class="field-group seed-group">
+              <label class="field-label" for="seed">随机种子</label>
+              <div class="seed-wrap">
+                <input id="seed" name="seed" type="number" min="0" max="2147483647" step="1" inputmode="numeric" value="7" autocomplete="off">
+                <button type="button" class="icon-btn" id="dice-btn" title="随机种子" aria-label="随机种子">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="1.15" fill="currentColor"/><circle cx="13" cy="13" r="1.15" fill="currentColor"/><circle cx="13" cy="7" r="1.15" fill="currentColor"/><circle cx="7" cy="13" r="1.15" fill="currentColor"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-group detail-group">
+              <span class="field-label" id="detail-label">细节 / LOD</span>
+              <div class="segmented" id="detail-control" role="radiogroup" aria-labelledby="detail-label"></div>
+            </div>
+          </div>
+
+          <div class="field-group size-group">
+            <div class="field-head tight">
+              <label class="field-label" for="size">整体尺寸</label>
+              <output class="size-output" id="size-output" for="size">× 1.00</output>
+            </div>
+            <input type="range" id="size" name="size" min="0.5" max="2" step="0.05" value="1">
+            <div class="range-ticks" aria-hidden="true"><span>小巧 0.5</span><span>标准 1.0</span><span>巨大 2.0</span></div>
+          </div>
+
+          <div class="field-head">
+            <span class="field-label">配色风格</span>
+            <button type="button" class="auto-toggle is-on" id="auto-palette" title="当前由提示词自动识别配色">自动识别</button>
+          </div>
+          <div class="palette-options" id="palette-options" role="radiogroup" aria-label="配色风格"></div>
+          <p class="palette-desc" id="palette-desc">正在读取配色…</p>
+
+          <button type="submit" class="generate-btn" id="generate-btn">
+            <span class="generate-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m12 2.8 8 4.7v9L12 21.2l-8-4.7v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 12.2 20 7.5M12 12.2 4 7.5M12 12.2v9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="generate-copy"><strong id="generate-label">生成资产</strong><small>实时解析 → 构建网格 → 打包文件</small></span>
+            <span class="generate-hint"><kbd>Ctrl</kbd><kbd>↵</kbd></span>
+          </button>
+          <p class="form-note" id="form-note" role="alert" hidden></p>
+        </form>
+      </aside>
+
+      <section class="viewport panel" id="viewport" aria-labelledby="model-name">
+        <div class="stage" id="stage">
+          <div class="stage-watermark" id="stage-watermark" aria-hidden="true">CRYSTAL</div>
+          <canvas id="gl-canvas" width="1200" height="700" role="img" aria-label="生成的 3D 模型 WebGL 预览：加载中"></canvas>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div class="stage-scan" aria-hidden="true"></div>
+
+          <div class="stage-top">
+            <div class="stage-live"><i aria-hidden="true"></i> LIVE PREVIEW <span>/</span> <span id="stage-id">WEBGL</span></div>
+            <div class="stage-actions">
+              <button type="button" class="stage-btn is-active" id="autorotate-btn" aria-pressed="true" title="开关自动旋转">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 8.1A6.2 6.2 0 1 0 15.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15.9 4.3v3.9h-3.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>自动旋转</span>
+              </button>
+              <button type="button" class="stage-btn" id="reset-view-btn" title="重置视角">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 1 1.7 4.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 5.8v4.3h4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>重置</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-meta">
+            <p class="stage-code" id="stage-code">LOADING ASSET</p>
+            <h2 id="model-name">正在读取配方…</h2>
+            <div class="stage-tags" id="stage-tags"></div>
+          </div>
+
+          <div class="stage-foot">
+            <span class="gesture-hint">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="2.6" width="9" height="14.8" rx="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 5.4v3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              拖拽旋转 <i>·</i> 滚轮缩放
+            </span>
+            <span class="gl-status" id="gl-status"><i aria-hidden="true"></i> WebGL 初始化中</span>
+          </div>
+
+          <div class="stage-loading" id="stage-loading" hidden><span class="spinner" aria-hidden="true"></span><span>正在锻造网格…</span></div>
+          <div class="viewer-fallback" id="viewer-fallback" hidden>
+            <strong>WebGL 不可用</strong>
+            <span>当前环境无法创建 WebGL 上下文，但生成与下载仍然可用。</span>
+          </div>
+        </div>
+
+        <div class="viewport-info">
+          <div class="stat-grid" aria-label="模型统计">
+            <div class="stat">
+              <span class="stat-label">三角面 <small>TRIS</small></span>
+              <strong class="stat-value" id="stat-tris">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">导出顶点 <small>VERTS</small></span>
+              <strong class="stat-value" id="stat-verts">—</strong>
+            </div>
+            <div class="stat stat-dims">
+              <span class="stat-label">包围尺寸 <small>W × H × D</small></span>
+              <strong class="stat-value stat-dims-value" id="stat-dims">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">材质 / 碰撞 <small>MATS</small></span>
+              <strong class="stat-value" id="stat-mats">—</strong>
+              <span class="stat-sub" id="stat-collider">—</span>
+            </div>
+          </div>
+
+          <div class="download-block">
+            <div class="download-head">
+              <span class="field-label">下载真实文件 <small>NO PROMPTS, JUST MESHES</small></span>
+              <span class="download-id" id="download-id">等待生成</span>
+            </div>
+            <div class="download-grid" id="download-grid">
+              <button type="button" class="download-btn is-primary" data-download="glb" disabled title="下载 GLB（glTF 2.0 二进制）">
+                <span class="file-badge">GLB</span>
+                <span class="download-copy"><strong>glTF 2.0</strong><small id="size-glb">.glb</small></span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v9m0 0 3.4-3.4M10 12.5 6.6 9.1M4 15.8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="download-btn" data-download="obj" disabled title="下载 Wavefront OBJ 网格">
+                <span class="file-badge">OBJ</span>
+                <span class="download-copy"><strong>网格</strong><small id="size-obj">.obj</small></span>
+              </button>
+              <button type="button" class="download-btn" data-download="mtl" disabled title="下载 OBJ 配套材质库">
+                <span class="file-badge">MTL</span>
+                <span class="download-copy"><strong>材质</strong><small id="size-mtl">.mtl</small></span>
+              </button>
+              <button type="button" class="download-btn" data-download="manifest" disabled title="下载 manifest.json">
+                <span class="file-badge file-badge-json">{ }</span>
+                <span class="download-copy"><strong>清单</strong><small id="size-manifest">.json</small></span>
+              </button>
+              <button type="button" class="download-btn is-pack" data-download="pack" disabled title="用相邻 3 个种子各生成一套资产并打包为 ZIP">
+                <span class="file-badge file-badge-pack">ZIP</span>
+                <span class="download-copy"><strong>3 连包</strong><small>三个种子 · 一键打包</small></span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v9m0 0 3.4-3.4M10 12.5 6.6 9.1M4 15.8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="download-footnote"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m8 1.8 5.2 2.9v6.6L8 14.2l-5.2-2.9V4.7Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg> GLB 内含顶点色、法线、PBR 材质与索引；预览器读取的就是这份 GLB 数据。</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="library" id="recipes" aria-labelledby="library-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker"><span>02</span> / RECIPE LIBRARY</p>
+          <h2 id="library-title">十套程序化配方，覆盖常见游戏资产</h2>
+        </div>
+        <p class="section-note">每个配方都接受 <code>seed</code>、<code>palette</code>、<code>detail</code> 与 <code>size</code> 参数。<br>点击卡片即可把它的示例提示词带入工作台。</p>
+      </div>
+      <div class="recipe-grid" id="recipe-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 34.5 12v16L20 36.5 5.5 28V12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m20 20 14.5-8v9L20 29Z" fill="currentColor"/></svg>
+        </span>
+        <span><strong>LowPoly Lab</strong><small>本地、确定性、可复现的低模资产工作流。</small></span>
+      </div>
+      <p class="footer-note">程序化风格化低模 · 不含绑定、动画与贴图 · 2026 · MIT License</p>
+    </footer>
+  </main>
+
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head">
+      <div>
+        <p class="kicker"><span>FIELD GUIDE</span> / 使用说明</p>
+        <h2 id="help-title">几步把提示词变成可用网格</h2>
+      </div>
+      <button type="button" class="dialog-close" id="close-help" aria-label="关闭使用说明">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="help-steps">
+      <div class="help-step"><span>01</span><div><strong>写一句描述</strong><p>输入中文或英文关键词，例如「余烬短剑」「苔藓巨石」「sentry turret」。本地解析器会识别配方、配色、细节与尺寸线索。</p></div></div>
+      <div class="help-step"><span>02</span><div><strong>调整生成参数</strong><p>配方卡片是示例提示词的快捷入口；随机种子决定具体变体，细节档位改变面数与装饰数量，尺寸会等比缩放网格与包围盒。</p></div></div>
+      <div class="help-step"><span>03</span><div><strong>预览并下载</strong><p>预览器直接解析接口返回的 GLB 并交给 WebGL 渲染。可下载 .glb、.obj + .mtl、manifest.json，或把当前配方连续 3 个种子打包成 ZIP。</p></div></div>
+    </div>
+    <div class="help-notes">
+      <strong>诚实说明</strong>
+      <p>LowPoly Lab 生成的是风格化程序化低模：没有神经文本到 3D，不含贴图、UV 展开、骨骼绑定、动画或物理碰撞体烘焙。manifest 中的 collider 是建议类型与包围参数，请在引擎中按需生成最终碰撞形状。</p>
+      <p>所有几何都在本机用 Python 标准库计算；本页面不加载任何外部字体、脚本或 CDN 资源。</p>
+    </div>
+    <div class="dialog-foot">
+      <span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> 生成 · 拖拽预览 · 滚轮缩放</span>
+      <button type="button" class="dialog-primary" id="close-help-primary">开始创作</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{
+  "schema": "lowpolylab.asset/1",
+  "generator": {
+    "name": "LowPoly Lab",
+    "version": "1.0.0",
+    "mode": "local-procedural"
+  },
+  "id": "mushroom_arcane_medium_s07",
+  "name": "荧光蘑菇",
+  "name_en": "Glowcap Mushrooms",
+  "category": "植被 / Fungi",
+  "description": "发光菌褶、斑点伞盖与漂浮孢子组成的魔法蘑菇丛，自带环境光氛围。",
+  "recipe": "mushroom",
+  "recipe_name": "荧光蘑菇",
+  "prompt": "一丛荧光魔法蘑菇，伞盖有斑点，菌褶发出微光，孢子漂浮在周围",
+  "seed": 7,
+  "palette": {
+    "id": "arcane",
+    "name": "秘紫奥术",
+    "name_en": "Arcane",
+    "description": "紫水晶、青色辉光与旧金硫磺。",
+    "colors": {
+      "primary": "#8b6cf6",
+      "secondary": "#49cfc9",
+      "accent": "#ffd166",
+      "dark": "#241c3f",
+      "light": "#ddd0ff",
+      "glow": "#62f5ff",
+      "wood": "#60425e",
+      "stone": "#4d4772",
+      "metal": "#b9b4e6",
+      "moss": "#3d9291"
+    }
+  },
+  "options": {
+    "detail": "medium",
+    "lod": 1,
+    "detail_label": "标准",
+    "size": 1.0
+  },
+  "parameters": {
+    "seed": 7,
+    "palette": "arcane",
+    "detail": "medium",
+    "size": 1.0
+  },
+  "stats": {
+    "triangles": 1528,
+    "vertices": 4580,
+    "positions": 834,
+    "materials": 8,
+    "drawCalls": 8,
+    "surfaceArea": 29.1437
+  },
+  "bounds": {
+    "min": [
+      -1.6904,
+      0.0,
+      -1.4117
+    ],
+    "max": [
+      1.4515,
+      3.1589,
+      1.3975
+    ],
+    "dimensions": [
+      3.142,
+      3.1589,
+      2.8092
+    ],
+    "center": [
+      -0.1195,
+      1.5794,
+      -0.0071
+    ]
+  },
+  "collider": {
+    "type": "sphere",
+    "center": [
+      -0.1195,
+      1.5794,
+      -0.0071
+    ],
+    "radius": 2.6336,
+    "note": "Bounding-volume suggestion. A capsule or convex hull may fit this silhouette more tightly."
+  },
+  "materials": [
+    {
+      "role": "primary",
+      "name": "primary",
+      "color": "#8b6cf6",
+      "roughness": 0.52,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "secondary",
+      "name": "secondary",
+      "color": "#49cfc9",
+      "roughness": 0.58,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "accent",
+      "name": "accent",
+      "color": "#ffd166",
+      "roughness": 0.34,
+      "metallic": 0.58,
+      "emissive": 0.0
+    },
+    {
+      "role": "dark",
+      "name": "dark",
+      "color": "#241c3f",
+      "roughness": 0.7,
+      "metallic": 0.12,
+      "emissive": 0.0
+    },
+    {
+      "role": "light",
+      "name": "light",
+      "color": "#ddd0ff",
+      "roughness": 0.44,
+      "metallic": 0.06,
+      "emissive": 0.0
+    },
+    {
+      "role": "glow",
+      "name": "glow",
+      "color": "#62f5ff",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissive": 0.55
+    },
+    {
+      "role": "wood",
+      "name": "wood",
+      "color": "#60425e",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissive": 0.0
+    },
+    {
+      "role": "moss",
+      "name": "moss",
+      "color": "#3d9291",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "emissive": 0.0
+    }
+  ],
+  "tags": [
+    "mushroom",
+    "nature",
+    "fungus",
+    "glow",
+    "environment",
+    "arcane",
+    "detail:medium",
+    "lowpoly",
+    "procedural"
+  ],
+  "files": {
+    "glb": "mushroom_arcane_medium_s07.glb",
+    "obj": "mushroom_arcane_medium_s07.obj",
+    "mtl": "mushroom_arcane_medium_s07.mtl",
+    "manifest": "mushroom_arcane_medium_s07.json"
+  },
+  "exports": {
+    "glb": {
+      "format": "glTF 2.0 binary",
+      "contains": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0",
+        "indices",
+        "PBR materials"
+      ]
+    },
+    "obj": {
+      "format": "Wavefront OBJ",
+      "with": "MTL material library"
+    },
+    "manifest": {
+      "format": "JSON",
+      "schema": "lowpolylab.asset/1"
+    }
+  },
+  "intent": {
+    "recipe_detected": true,
+    "palette_detected": true,
+    "palette_from_default": false,
+    "matched_recipe_keywords": [
+      "蘑菇",
+      "伞盖",
+      "菌褶",
+      "孢子"
+    ],
+    "matched_palette_keywords": [
+      "魔法",
+      "荧光"
+    ],
+    "notes": []
+  },
+  "limitations": [
+    "Stylized procedural low-poly geometry; no textures, rigging, UVs or animation.",
+    "Collider data is a suggestion; create the final physics shape in your engine."
+  ]
+}

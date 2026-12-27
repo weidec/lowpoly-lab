@@ -1,0 +1,204 @@
+{
+  "schema": "lowpolylab.asset/1",
+  "generator": {
+    "name": "LowPoly Lab",
+    "version": "1.0.0",
+    "mode": "local-procedural"
+  },
+  "id": "shield_royal_medium_s07",
+  "name": "纹章圆盾",
+  "name_en": "Heraldic Round Shield",
+  "category": "防具 / Armor",
+  "description": "凸面木盾、彩绘纹章环、加厚铁包边、鎏金盾脐与背面握把，正反面都有完整结构。",
+  "recipe": "shield",
+  "recipe_name": "纹章圆盾",
+  "prompt": "一面橡木圆盾，红蓝纹章环，金属包边与中央金色盾脐",
+  "seed": 7,
+  "palette": {
+    "id": "royal",
+    "name": "赤金王庭",
+    "name_en": "Royal",
+    "description": "绯红、皇家蓝与灿烂鎏金。",
+    "colors": {
+      "primary": "#c83e50",
+      "secondary": "#3f70b2",
+      "accent": "#f4c353",
+      "dark": "#281f32",
+      "light": "#f6e4c4",
+      "glow": "#ffb55a",
+      "wood": "#7a4d34",
+      "stone": "#6b6474",
+      "metal": "#d8cfc0",
+      "moss": "#718b57"
+    }
+  },
+  "options": {
+    "detail": "medium",
+    "lod": 1,
+    "detail_label": "标准",
+    "size": 1.0
+  },
+  "parameters": {
+    "seed": 7,
+    "palette": "royal",
+    "detail": "medium",
+    "size": 1.0
+  },
+  "stats": {
+    "triangles": 1180,
+    "vertices": 3532,
+    "positions": 632,
+    "materials": 7,
+    "drawCalls": 7,
+    "surfaceArea": 17.2382
+  },
+  "bounds": {
+    "min": [
+      -1.253,
+      0.0,
+      -0.2952
+    ],
+    "max": [
+      1.253,
+      2.5061,
+      0.5798
+    ],
+    "dimensions": [
+      2.5061,
+      2.5061,
+      0.8751
+    ],
+    "center": [
+      0.0,
+      1.253,
+      0.1423
+    ]
+  },
+  "collider": {
+    "type": "box",
+    "center": [
+      0.0,
+      1.253,
+      0.1423
+    ],
+    "size": [
+      2.5061,
+      2.5061,
+      0.8751
+    ]
+  },
+  "materials": [
+    {
+      "role": "primary",
+      "name": "primary",
+      "color": "#c83e50",
+      "roughness": 0.52,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "secondary",
+      "name": "secondary",
+      "color": "#3f70b2",
+      "roughness": 0.58,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "accent",
+      "name": "accent",
+      "color": "#f4c353",
+      "roughness": 0.34,
+      "metallic": 0.58,
+      "emissive": 0.0
+    },
+    {
+      "role": "dark",
+      "name": "dark",
+      "color": "#281f32",
+      "roughness": 0.7,
+      "metallic": 0.12,
+      "emissive": 0.0
+    },
+    {
+      "role": "glow",
+      "name": "glow",
+      "color": "#ffb55a",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissive": 0.55
+    },
+    {
+      "role": "wood",
+      "name": "wood",
+      "color": "#7a4d34",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissive": 0.0
+    },
+    {
+      "role": "metal",
+      "name": "metal",
+      "color": "#d8cfc0",
+      "roughness": 0.38,
+      "metallic": 0.66,
+      "emissive": 0.0
+    }
+  ],
+  "tags": [
+    "shield",
+    "armor",
+    "heraldic",
+    "wood",
+    "item",
+    "royal",
+    "detail:medium",
+    "lowpoly",
+    "procedural"
+  ],
+  "files": {
+    "glb": "shield_royal_medium_s07.glb",
+    "obj": "shield_royal_medium_s07.obj",
+    "mtl": "shield_royal_medium_s07.mtl",
+    "manifest": "shield_royal_medium_s07.json"
+  },
+  "exports": {
+    "glb": {
+      "format": "glTF 2.0 binary",
+      "contains": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0",
+        "indices",
+        "PBR materials"
+      ]
+    },
+    "obj": {
+      "format": "Wavefront OBJ",
+      "with": "MTL material library"
+    },
+    "manifest": {
+      "format": "JSON",
+      "schema": "lowpolylab.asset/1"
+    }
+  },
+  "intent": {
+    "recipe_detected": true,
+    "palette_detected": true,
+    "palette_from_default": false,
+    "matched_recipe_keywords": [
+      "圆盾",
+      "盾"
+    ],
+    "matched_palette_keywords": [
+      "金色",
+      "红蓝",
+      "纹章"
+    ],
+    "notes": []
+  },
+  "limitations": [
+    "Stylized procedural low-poly geometry; no textures, rigging, UVs or animation.",
+    "Collider data is a suggestion; create the final physics shape in your engine."
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "lowpolylab.asset/1",
+  "generator": {
+    "name": "LowPoly Lab",
+    "version": "1.0.0",
+    "mode": "local-procedural"
+  },
+  "id": "crystal_cluster_frost_medium_s07",
+  "name": "水晶矿簇",
+  "name_en": "Crystal Cluster",
+  "category": "资源 / Resource",
+  "description": "岩基上生长的多棱晶柱群，主晶、副晶与发光碎晶错落组合。",
+  "recipe": "crystal_cluster",
+  "recipe_name": "水晶矿簇",
+  "prompt": "一座散发寒光的冰晶矿簇，六棱晶柱从苔藓岩基上长出",
+  "seed": 7,
+  "palette": {
+    "id": "frost",
+    "name": "霜境冰川",
+    "name_en": "Frost",
+    "description": "冰蓝、雪白与极光青的冷冽配色。",
+    "colors": {
+      "primary": "#62c5f0",
+      "secondary": "#a3eaf2",
+      "accent": "#e9d7a5",
+      "dark": "#1c2e49",
+      "light": "#f1faff",
+      "glow": "#7af6e3",
+      "wood": "#526879",
+      "stone": "#617e9b",
+      "metal": "#c4d7e9",
+      "moss": "#78b8a3"
+    }
+  },
+  "options": {
+    "detail": "medium",
+    "lod": 1,
+    "detail_label": "标准",
+    "size": 1.0
+  },
+  "parameters": {
+    "seed": 7,
+    "palette": "frost",
+    "detail": "medium",
+    "size": 1.0
+  },
+  "stats": {
+    "triangles": 506,
+    "vertices": 1518,
+    "positions": 285,
+    "materials": 7,
+    "drawCalls": 7,
+    "surfaceArea": 31.4402
+  },
+  "bounds": {
+    "min": [
+      -1.1649,
+      0.0,
+      -1.1106
+    ],
+    "max": [
+      1.1189,
+      2.9046,
+      1.1684
+    ],
+    "dimensions": [
+      2.2838,
+      2.9046,
+      2.2789
+    ],
+    "center": [
+      -0.023,
+      1.4523,
+      0.0289
+    ]
+  },
+  "collider": {
+    "type": "box",
+    "center": [
+      -0.023,
+      1.4523,
+      0.0289
+    ],
+    "size": [
+      2.2838,
+      2.9046,
+      2.2789
+    ]
+  },
+  "materials": [
+    {
+      "role": "primary",
+      "name": "primary",
+      "color": "#62c5f0",
+      "roughness": 0.52,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "secondary",
+      "name": "secondary",
+      "color": "#a3eaf2",
+      "roughness": 0.58,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "dark",
+      "name": "dark",
+      "color": "#1c2e49",
+      "roughness": 0.7,
+      "metallic": 0.12,
+      "emissive": 0.0
+    },
+    {
+      "role": "light",
+      "name": "light",
+      "color": "#f1faff",
+      "roughness": 0.44,
+      "metallic": 0.06,
+      "emissive": 0.0
+    },
+    {
+      "role": "glow",
+      "name": "glow",
+      "color": "#7af6e3",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissive": 0.55
+    },
+    {
+      "role": "stone",
+      "name": "stone",
+      "color": "#617e9b",
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "emissive": 0.0
+    },
+    {
+      "role": "moss",
+      "name": "moss",
+      "color": "#78b8a3",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "emissive": 0.0
+    }
+  ],
+  "tags": [
+    "crystal_cluster",
+    "resource",
+    "crystal",
+    "ore",
+    "faceted",
+    "prop",
+    "frost",
+    "detail:medium",
+    "lowpoly",
+    "procedural"
+  ],
+  "files": {
+    "glb": "crystal_cluster_frost_medium_s07.glb",
+    "obj": "crystal_cluster_frost_medium_s07.obj",
+    "mtl": "crystal_cluster_frost_medium_s07.mtl",
+    "manifest": "crystal_cluster_frost_medium_s07.json"
+  },
+  "exports": {
+    "glb": {
+      "format": "glTF 2.0 binary",
+      "contains": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0",
+        "indices",
+        "PBR materials"
+      ]
+    },
+    "obj": {
+      "format": "Wavefront OBJ",
+      "with": "MTL material library"
+    },
+    "manifest": {
+      "format": "JSON",
+      "schema": "lowpolylab.asset/1"
+    }
+  },
+  "intent": {
+    "recipe_detected": true,
+    "palette_detected": true,
+    "palette_from_default": false,
+    "matched_recipe_keywords": [
+      "冰晶矿簇",
+      "冰晶",
+      "晶矿",
+      "矿簇",
+      "晶柱"
+    ],
+    "matched_palette_keywords": [
+      "冰晶",
+      "寒光",
+      "冰",
+      "寒"
+    ],
+    "notes": []
+  },
+  "limitations": [
+    "Stylized procedural low-poly geometry; no textures, rigging, UVs or animation.",
+    "Collider data is a suggestion; create the final physics shape in your engine."
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "lowpolylab.asset/1",
+  "generator": {
+    "name": "LowPoly Lab",
+    "version": "1.0.0",
+    "mode": "local-procedural"
+  },
+  "id": "sword_ember_medium_s07",
+  "name": "符文短剑",
+  "name_en": "Runic Shortsword",
+  "category": "武器 / Weapon",
+  "description": "菱形截面剑身、发光符文镶嵌、展翼护手与缠绕握柄，适合作为掉落武器。",
+  "recipe": "sword",
+  "recipe_name": "符文短剑",
+  "prompt": "一把刻着符文的余烬短剑，金色展翼护手与发光剑脊",
+  "seed": 7,
+  "palette": {
+    "id": "ember",
+    "name": "余烬熔炉",
+    "name_en": "Ember",
+    "description": "炽橙、炭黑与烟熏黄铜的锻造感。",
+    "colors": {
+      "primary": "#ef6b35",
+      "secondary": "#ffc857",
+      "accent": "#f4bc4d",
+      "dark": "#2d2228",
+      "light": "#ffe2b0",
+      "glow": "#ff9d3c",
+      "wood": "#6f402d",
+      "stone": "#55464b",
+      "metal": "#938e9e",
+      "moss": "#748444"
+    }
+  },
+  "options": {
+    "detail": "medium",
+    "lod": 1,
+    "detail_label": "标准",
+    "size": 1.0
+  },
+  "parameters": {
+    "seed": 7,
+    "palette": "ember",
+    "detail": "medium",
+    "size": 1.0
+  },
+  "stats": {
+    "triangles": 782,
+    "vertices": 2340,
+    "positions": 437,
+    "materials": 6,
+    "drawCalls": 6,
+    "surfaceArea": 7.5893
+  },
+  "bounds": {
+    "min": [
+      -1.0215,
+      0.0,
+      -0.2097
+    ],
+    "max": [
+      1.0215,
+      3.4917,
+      0.2097
+    ],
+    "dimensions": [
+      2.0429,
+      3.4917,
+      0.4194
+    ],
+    "center": [
+      0.0,
+      1.7458,
+      0.0
+    ]
+  },
+  "collider": {
+    "type": "box",
+    "center": [
+      0.0,
+      1.7458,
+      0.0
+    ],
+    "size": [
+      2.0429,
+      3.4917,
+      0.4194
+    ]
+  },
+  "materials": [
+    {
+      "role": "primary",
+      "name": "primary",
+      "color": "#ef6b35",
+      "roughness": 0.52,
+      "metallic": 0.04,
+      "emissive": 0.0
+    },
+    {
+      "role": "accent",
+      "name": "accent",
+      "color": "#f4bc4d",
+      "roughness": 0.34,
+      "metallic": 0.58,
+      "emissive": 0.0
+    },
+    {
+      "role": "dark",
+      "name": "dark",
+      "color": "#2d2228",
+      "roughness": 0.7,
+      "metallic": 0.12,
+      "emissive": 0.0
+    },
+    {
+      "role": "light",
+      "name": "light",
+      "color": "#ffe2b0",
+      "roughness": 0.44,
+      "metallic": 0.06,
+      "emissive": 0.0
+    },
+    {
+      "role": "glow",
+      "name": "glow",
+      "color": "#ff9d3c",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emissive": 0.55
+    },
+    {
+      "role": "wood",
+      "name": "wood",
+      "color": "#6f402d",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emissive": 0.0
+    }
+  ],
+  "tags": [
+    "sword",
+    "weapon",
+    "rune",
+    "fantasy",
+    "item",
+    "ember",
+    "detail:medium",
+    "lowpoly",
+    "procedural"
+  ],
+  "files": {
+    "glb": "sword_ember_medium_s07.glb",
+    "obj": "sword_ember_medium_s07.obj",
+    "mtl": "sword_ember_medium_s07.mtl",
+    "manifest": "sword_ember_medium_s07.json"
+  },
+  "exports": {
+    "glb": {
+      "format": "glTF 2.0 binary",
+      "contains": [
+        "POSITION",
+        "NORMAL",
+        "COLOR_0",
+        "indices",
+        "PBR materials"
+      ]
+    },
+    "obj": {
+      "format": "Wavefront OBJ",
+      "with": "MTL material library"
+    },
+    "manifest": {
+      "format": "JSON",
+      "schema": "lowpolylab.asset/1"
+    }
+  },
+  "intent": {
+    "recipe_detected": true,
+    "palette_detected": true,
+    "palette_from_default": false,
+    "matched_recipe_keywords": [
+      "短剑",
+      "剑"
+    ],
+    "matched_palette_keywords": [
+      "余烬",
+      "烬"
+    ],
+    "notes": []
+  },
+  "limitations": [
+    "Stylized procedural low-poly geometry; no textures, rigging, UVs or animation.",
+    "Collider data is a suggestion; create the final physics shape in your engine."
+  ]
+}
